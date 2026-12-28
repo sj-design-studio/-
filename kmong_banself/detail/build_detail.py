@@ -176,6 +176,7 @@ def main():
             if f.exists(): z.write(f, f.name)
             else: print("WARN 추가 파일 없음:", f.name)
     print("지시서와 현장 도구 묶음 완료")
+    subprocess.run([sys.executable, str(D / "pack.py")], check=True)
 
 
 if __name__ == "__main__":
