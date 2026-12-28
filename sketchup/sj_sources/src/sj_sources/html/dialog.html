@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SJ 매핑소스</title>
+<link rel="stylesheet" href="dialog.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">SJ DESIGN STUDIO</div>
+  <div class="top-row">
+    <h1>매핑소스</h1>
+    <button type="button" class="text-btn" id="choose">라이브러리 폴더 바꾸기</button>
+  </div>
+</header>
+
+<div class="bar" id="bar" hidden>
+  <label class="field">
+    <span class="kicker">SOURCE</span>
+    <select id="source"></select>
+  </label>
+  <div class="tabs" role="tablist">
+    <button type="button" class="tab" id="tab-c" role="tab">구성요소 <span id="count-c">0</span></button>
+    <button type="button" class="tab" id="tab-m" role="tab">재질 <span id="count-m">0</span></button>
+  </div>
+  <div class="find">
+    <input type="search" id="search" placeholder="이름이나 치수로 찾기 (예: 냉장고, 600)" autocomplete="off">
+    <select id="sort" aria-label="늘어놓는 순서">
+      <option value="n">소스에 놓인 순서</option>
+      <option value="w">폭이 좁은 것부터</option>
+      <option value="h">높이가 낮은 것부터</option>
+      <option value="name">이름 순</option>
+    </select>
+  </div>
+</div>
+
+<main id="main">
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden></p>
+  <div class="setup" id="setup" hidden>
+    <span class="kicker">SETUP</span>
+    <span class="h2">매핑소스 라이브러리를 찾지 못했습니다</span>
+    <p>소스 파일에서 항목을 뽑아 둔 폴더(매핑소스_라이브러리)가 있어야 합니다.</p>
+    <div class="setup-actions">
+      <button type="button" class="btn" id="setup-choose">라이브러리 폴더 고르기</button>
+      <button type="button" class="btn ghost" id="setup-build">원본에서 새로 만들기</button>
+    </div>
+    <p class="hint">새로 만들기는 File &gt; New 로 연 새 문서에서 실행합니다. 처음에는 30분 넘게 걸릴 수 있습니다.</p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="status" id="status"></div>
+  <div class="meta" id="meta"></div>
+</footer>
+
+<script src="dialog.js"></script>
+</body>
+</html>

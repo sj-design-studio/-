@@ -1,0 +1,27 @@
+# SketchUp 확장 규칙 검사 (gem install rubocop-sketchup 후 `rubocop` 실행)
+plugins:
+  - rubocop-sketchup
+
+AllCops:
+  TargetRubyVersion: 2.5        # SketchUp 2019의 Ruby 버전까지 문법 호환 확인
+  NewCops: disable
+  SuggestExtensions: false
+  DisabledByDefault: true
+  Include:
+    - src/**/*.rb
+  SketchUp:
+    SourcePath: src
+    TargetSketchUpVersion: 2019
+
+Lint:
+  Enabled: true
+SketchupRequirements:
+  Enabled: true
+SketchupDeprecations:
+  Enabled: true
+SketchupPerformance:
+  Enabled: true
+SketchupBugs:
+  Enabled: true
+SketchupSuggestions:
+  Enabled: true
