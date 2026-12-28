@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SJ 가구설계</title>
+<link rel="stylesheet" href="dialog.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">SJ DESIGN STUDIO</div>
+  <div class="top-row">
+    <h1>가구설계</h1>
+    <button type="button" id="btnLoad" class="text-btn">선택한 가구 불러오기</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section>
+    <div class="kicker">01 / TYPE</div>
+    <h2>가구 종류</h2>
+    <div id="types" class="types"></div>
+  </section>
+
+  <section>
+    <div class="kicker">02 / SIZE</div>
+    <h2>전체 크기 <span class="unit">mm</span></h2>
+    <div class="size-row">
+      <label class="field"><span>너비 W</span><input type="number" id="f_width" data-key="width" min="1" step="1" inputmode="numeric"></label>
+      <label class="field"><span>깊이 D</span><input type="number" id="f_depth" data-key="depth" min="1" step="1" inputmode="numeric"></label>
+      <label class="field"><span>높이 H</span><input type="number" id="f_height" data-key="height" min="1" step="1" inputmode="numeric"></label>
+    </div>
+    <p class="hint" id="sizeHint"></p>
+  </section>
+
+  <section class="preview-section">
+    <div class="preview-head">
+      <div>
+        <div class="kicker">PREVIEW</div>
+        <h2>정면도</h2>
+      </div>
+      <div class="seg" role="group" aria-label="미리보기 방식">
+        <button type="button" id="viewInside" class="on">속 보기</button>
+        <button type="button" id="viewDoors">도어 보기</button>
+      </div>
+    </div>
+    <div id="previewBox" class="preview-box">
+      <svg id="preview" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="가구 정면도 미리보기"></svg>
+      <div id="previewError" class="preview-error" hidden></div>
+    </div>
+    <p class="summary" id="summary"></p>
+  </section>
+
+  <section>
+    <div class="bays-head">
+      <div>
+        <div class="kicker">03 / BAYS</div>
+        <h2>칸 구성</h2>
+      </div>
+      <div class="stepper" aria-label="칸 수">
+        <button type="button" id="bayMinus" aria-label="칸 줄이기">−</button>
+        <span id="bayCount">3칸</span>
+        <button type="button" id="bayPlus" aria-label="칸 늘리기">+</button>
+      </div>
+    </div>
+    <div class="bay-cols"><span></span><span>너비</span><span>구성</span></div>
+    <div id="bays"></div>
+    <p class="hint">너비를 비워 두면 남는 폭을 자동으로 나눕니다. 정면도의 칸을 눌러도 해당 줄로 이동합니다.</p>
+  </section>
+
+  <section>
+    <details id="detail">
+      <summary>
+        <span>
+          <span class="kicker">04 / DETAIL</span>
+          <span class="h2">세부 치수 · 옵션</span>
+        </span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+
+      <div class="grid2">
+        <label class="field"><span>상부 몰딩 높이</span><input type="number" data-key="top_h" min="0" step="1"></label>
+        <label class="field"><span>걸레받이 높이</span><input type="number" data-key="base_h" min="0" step="1"></label>
+        <label class="field"><span>걸레받이 들여넣기</span><input type="number" data-key="base_setback" min="0" step="1"></label>
+        <label class="field"><span>상부칸 내경 높이</span><input type="number" data-key="upper_h" min="0" step="1"></label>
+        <label class="field"><span>서랍 전판 높이</span><input type="number" data-key="drawer_h" min="0" step="1"></label>
+        <label class="field"><span>도어 1짝 최대 칸 폭</span><input type="number" data-key="single_door_max" min="0" step="1"></label>
+      </div>
+
+      <div class="sub">좌우 마감</div>
+      <div class="grid2">
+        <label class="field"><span>좌측</span>
+          <span class="pair"><select data-key="left"></select><input type="number" data-key="left_w" min="0" step="1" aria-label="좌측 마감 폭"></span>
+        </label>
+        <label class="field"><span>우측</span>
+          <span class="pair"><select data-key="right"></select><input type="number" data-key="right_w" min="0" step="1" aria-label="우측 마감 폭"></span>
+        </label>
+      </div>
+
+      <div class="sub">판재 두께</div>
+      <div class="grid4">
+        <label class="field"><span>몸통</span><input type="number" data-key="body_t" min="1" step="0.5"></label>
+        <label class="field"><span>도어</span><input type="number" data-key="door_t" min="1" step="0.5"></label>
+        <label class="field"><span>뒷판</span><input type="number" data-key="back_t" min="1" step="0.5"></label>
+        <label class="field"><span>도어 틈</span><input type="number" data-key="door_gap" min="0" step="0.5"></label>
+      </div>
+
+      <div class="sub" data-show="counter">상판</div>
+      <div class="grid2" data-show="counter">
+        <label class="field"><span>상판 두께 (0 = 없음)</span><input type="number" data-key="counter_t" min="0" step="1"></label>
+        <label class="field"><span>상판 앞 돌출</span><input type="number" data-key="counter_overhang" min="0" step="1"></label>
+      </div>
+
+      <div class="checks">
+        <label class="check"><input type="checkbox" data-key="split_door"><span>상부 도어 분리 <em>긴 옷·짧은 옷 칸의 상부칸에 도어를 따로 답니다</em></span></label>
+        <label class="check"><input type="checkbox" data-key="doors_open"><span>문 열어서 그리기 <em>속이 보이게 도어를 90° 연 상태로 그립니다</em></span></label>
+        <label class="check"><input type="checkbox" data-key="with_dims"><span>치수 넣기 <em>전체·칸 너비와 칸마다 내경 높이를 표시합니다</em></span></label>
+      </div>
+    </details>
+  </section>
+
+  <section id="notes" class="notes" hidden></section>
+
+</main>
+
+<footer class="bar">
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+  <div class="actions">
+    <button type="button" id="btnCut" class="btn ghost">재단 목록</button>
+    <button type="button" id="btnApply" class="btn ghost">선택 가구에 적용</button>
+    <button type="button" id="btnBuild" class="btn primary">가구 만들기</button>
+  </div>
+</footer>
+
+<div id="sheet" class="sheet" hidden>
+  <div class="sheet-head">
+    <div>
+      <div class="kicker">CUT LIST</div>
+      <h2 id="sheetTitle">재단 목록</h2>
+    </div>
+    <button type="button" id="sheetClose" class="text-btn">닫기</button>
+  </div>
+  <div class="sheet-body">
+    <div id="sheetTotals" class="totals"></div>
+    <table class="cut">
+      <thead><tr><th>부재</th><th class="num">길이 × 폭 × 두께</th><th class="num">수량</th><th>위치</th></tr></thead>
+      <tbody id="sheetRows"></tbody>
+    </table>
+    <p class="hint" id="sheetNote"></p>
+  </div>
+  <div class="sheet-foot">
+    <button type="button" id="btnCsv" class="btn primary">CSV로 저장 (엑셀)</button>
+  </div>
+</div>
+
+<script src="dialog.js"></script>
+</body>
+</html>
