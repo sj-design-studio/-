@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>반셀프 인테리어 현장 체크북 — 크몽 상세페이지</title>
+<style>
+:root{--ink:#16181d;--ink2:#474c56;--mute:#8a8f99;--line:#d9dbe0;--soft:#f3f4f6;--paper:#f4f1ea;--red:#c8201a;--redsoft:#fdeceb;--dark:#16181d}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{width:652px;font-family:"Pretendard",sans-serif;color:var(--ink);word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;background:#fff}
+section.s{padding:76px 44px 80px;position:relative;overflow:hidden}
+.eyebrow{font-size:20px;font-weight:800;color:var(--red);letter-spacing:.06em;margin:0 0 12px}
+h2{font-size:43px;line-height:1.25;font-weight:800;letter-spacing:-.025em;margin:0 0 24px}
+p{font-size:25px;line-height:1.62;color:var(--ink2);margin:0 0 18px}
+p b,li b{color:var(--ink);font-weight:700}
+.cap{font-size:20px;line-height:1.55;color:var(--mute);margin:14px 0 0}
+.dark{background:var(--dark);color:#fff}
+.dark p{color:#c3c7cf}.dark p b{color:#fff}
+.dark .eyebrow{color:#ff8a82}
+.paper{background:var(--paper)}
+.soft{background:var(--soft)}
+.shot{display:block;width:100%;border:1px solid var(--line);border-radius:6px;box-shadow:0 14px 34px rgba(22,24,29,.13);background:#fff}
+.crop{border:1px solid var(--line);border-radius:6px;overflow:hidden;box-shadow:0 14px 34px rgba(22,24,29,.13);background:#fff;position:relative}
+.crop img{display:block;width:100%}
+.crop.fade::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(to bottom,rgba(255,255,255,0),#fff)}
+
+/* 1 hero */
+#s1{padding:64px 44px 0;background:var(--dark);color:#fff}
+#s1 .brand{font-size:17px;font-weight:700;letter-spacing:.34em;color:#aeb3bd}
+#s1 .tag{display:inline-block;margin-top:40px;font-size:20px;font-weight:700;color:#fff;border:1.5px solid #6b707b;border-radius:99px;padding:7px 18px}
+#s1 h1{font-size:50px;line-height:1.24;font-weight:800;letter-spacing:-.03em;margin:22px 0 22px}
+#s1 h1 em{font-style:normal;color:#ff8a82}
+#s1 p{color:#c3c7cf;font-size:25px}
+#s1 .title{margin-top:30px;border-top:1px solid #3a3e47;padding-top:22px;display:flex;align-items:baseline;gap:14px}
+#s1 .title b{font-size:30px;font-weight:800}
+#s1 .title span{font-size:20px;color:#aeb3bd}
+.mock{position:relative;height:560px;margin-top:38px}
+.mock img{position:absolute;width:350px;border-radius:3px;box-shadow:0 24px 50px rgba(0,0,0,.55);background:#fff}
+.mock .m1{left:12px;top:42px;transform:rotate(-5deg)}
+.mock .m2{left:214px;top:20px;transform:rotate(4deg)}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0 -44px;background:#fff;color:var(--ink)}
+.chips div{padding:22px 26px 20px 44px;border-top:1px solid var(--line);border-right:1px solid var(--line)}
+.chips div:nth-child(2n){border-right:0;padding-left:26px}
+.chips b{display:block;font-size:38px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.chips span{font-size:20px;color:var(--ink2)}
+
+/* 사례 카드 */
+.cards{display:grid;gap:14px;margin:30px 0 22px}
+.card{background:#fff;border:1px solid var(--line);border-left:6px solid var(--red);border-radius:6px;padding:20px 24px 18px}
+.card .k{font-size:19px;font-weight:800;color:var(--red);margin-bottom:6px}
+.card .t{font-size:26px;font-weight:700;line-height:1.42;color:var(--ink)}
+.card .r{font-size:23px;line-height:1.5;color:var(--ink2);margin-top:8px;padding-left:30px;position:relative}
+.card .r::before{content:"→";position:absolute;left:0;top:0;color:var(--red);font-weight:800}
+
+/* 네 가지 */
+.four{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0 26px}
+.four div{background:#fff;border-radius:8px;padding:24px 22px 22px;border:1px solid var(--line)}
+.four b{display:block;font-size:34px;font-weight:800;margin-bottom:8px}
+.four b i{font-style:normal;font-size:18px;color:var(--red);font-weight:800;margin-right:8px;vertical-align:6px}
+.four span{font-size:22px;line-height:1.5;color:var(--ink2);display:block}
+
+/* 일곱 칸 */
+ol.seven{list-style:none;padding:0;margin:26px 0 30px;counter-reset:n;border-top:2px solid var(--ink)}
+ol.seven li{counter-increment:n;padding:17px 0 15px 56px;border-bottom:1px solid var(--line);position:relative}
+ol.seven li::before{content:counter(n);position:absolute;left:0;top:18px;width:38px;height:38px;border-radius:6px;background:var(--ink);color:#fff;font-size:22px;font-weight:800;line-height:38px;text-align:center}
+ol.seven li.cl::before{content:"✓";background:var(--red)}
+ol.seven b{display:block;font-size:26px}
+ol.seven span{font-size:21.5px;color:var(--ink2);line-height:1.5}
+.spread{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* 멈춤 */
+ol.stops{list-style:none;padding:0;margin:26px 0 30px;counter-reset:n;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ol.stops li{counter-increment:n;background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 16px 15px 58px;position:relative;font-size:22px;line-height:1.42;font-weight:700}
+ol.stops li::before{content:counter(n);position:absolute;left:14px;top:15px;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font-size:19px;font-weight:800;line-height:32px;text-align:center}
+ol.stops li span{display:block;font-weight:400;font-size:19.5px;color:var(--ink2);margin-top:3px}
+
+/* 만나는 지점 */
+ul.cross{list-style:none;padding:0;margin:28px 0 0;border-top:1px solid #3a3e47}
+ul.cross li{padding:20px 0 18px 74px;border-bottom:1px solid #3a3e47;position:relative}
+ul.cross li i{position:absolute;left:0;top:22px;font-style:normal;font-size:24px;font-weight:800;color:#ff8a82;letter-spacing:.02em}
+ul.cross li b{display:block;font-size:26px;line-height:1.38;color:#fff}
+ul.cross li span{display:block;font-size:21px;line-height:1.5;color:#aeb3bd;margin-top:4px}
+
+/* 메시지 */
+.phone{background:#b9c6d4;border-radius:22px;padding:26px 22px 28px;margin:28px 0 8px}
+.phone .who{font-size:19px;color:#4a5563;font-weight:700;margin:0 0 10px 4px}
+.bubble{background:#ffe812;border-radius:18px 4px 18px 18px;padding:20px 22px 18px;font-size:22.5px;line-height:1.58;color:#16181d;margin-left:46px;box-shadow:0 2px 0 rgba(0,0,0,.06)}
+.bubble u{text-decoration:none;border-bottom:2px solid #16181d;padding:0 22px}
+.bubble p{font-size:22.5px;color:#16181d;margin:0 0 10px;line-height:1.58}
+.bubble p:last-child{margin:0}
+.reply{background:#fff;border-radius:4px 18px 18px 18px;padding:16px 20px;font-size:22px;color:#16181d;margin:14px 120px 0 0;display:inline-block}
+
+/* 없는 것 */
+ul.no{list-style:none;padding:0;margin:26px 0 30px;border-top:2px solid var(--ink)}
+ul.no li{padding:17px 0 15px 50px;border-bottom:1px solid var(--line);position:relative;font-size:22px;line-height:1.5;color:var(--ink2)}
+ul.no li b{display:block;font-size:25px;color:var(--ink)}
+ul.no li::before{content:"";position:absolute;left:4px;top:30px;width:26px;height:4px;background:var(--ink);border-radius:2px}
+.fit{display:grid;gap:14px}
+.fit>div{border-radius:8px;padding:24px 24px 14px}
+.fit .y{background:#e9f4ed}.fit .n{background:var(--soft)}
+.fit h3{font-size:25px;margin:0 0 12px}
+.fit .y h3{color:#1c6b3a}.fit .n h3{color:var(--ink2)}
+.fit ul{margin:0;padding:0;list-style:none}
+.fit li{font-size:22.5px;line-height:1.5;color:var(--ink);padding:0 0 10px 30px;position:relative}
+.fit .y li::before{content:"";position:absolute;left:2px;top:9px;width:14px;height:8px;border-left:4px solid #1c6b3a;border-bottom:4px solid #1c6b3a;transform:rotate(-45deg)}
+.fit .n li::before{content:"";position:absolute;left:2px;top:15px;width:16px;height:4px;background:var(--mute)}
+
+/* 목차 */
+.toc .pt{font-size:19px;font-weight:800;color:var(--red);letter-spacing:.14em;margin:26px 0 6px}
+.toc .row{display:grid;grid-template-columns:50px 1fr auto;gap:6px;padding:9px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.toc .row i{font-style:normal;font-weight:800;color:var(--mute);font-size:21px}
+.toc .row b{font-size:23.5px;font-weight:700;line-height:1.35}
+.toc .row em{font-style:normal;font-size:20px;color:var(--mute)}
+
+/* 구성 */
+.pk{display:grid;gap:14px;margin-top:28px}
+.pk>div{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:24px 24px 16px}
+.pk>div.hot{border:2.5px solid var(--ink)}
+.pk .nm{font-size:19px;font-weight:800;letter-spacing:.12em;color:var(--mute)}
+.pk .hot .nm{color:var(--red)}
+.pk h3{font-size:29px;margin:4px 0 12px;letter-spacing:-.02em}
+.pk ul{margin:0;padding:0;list-style:none}
+.pk li{font-size:22.5px;line-height:1.5;padding:0 0 9px 30px;position:relative;color:var(--ink)}
+.pk li::before{content:"";position:absolute;left:2px;top:9px;width:14px;height:8px;border-left:4px solid var(--ink);border-bottom:4px solid var(--ink);transform:rotate(-45deg)}
+.pk li.plus{font-weight:700}
+.pk li.plus::before{border-color:var(--red)}
+.pk li small{display:block;font-size:19.5px;color:var(--ink2);font-weight:400}
+
+/* FAQ */
+.faq{margin-top:26px;border-top:2px solid var(--ink)}
+.faq div{padding:20px 0 16px;border-bottom:1px solid var(--line)}
+.faq h3{font-size:25px;margin:0 0 8px;padding-left:38px;position:relative;line-height:1.4}
+.faq h3::before{content:"Q";position:absolute;left:0;top:0;color:var(--red);font-weight:800}
+.faq p{font-size:22px;margin:0;padding-left:38px;line-height:1.58}
+
+/* 만든 곳 */
+#s15 .brand{font-size:17px;font-weight:700;letter-spacing:.34em;color:#aeb3bd;margin-bottom:18px}
+.note{margin-top:34px;border-top:1px solid #3a3e47;padding-top:22px}
+.note p{font-size:20px;line-height:1.6;color:#aeb3bd;margin:0 0 8px}
+</style></head><body>
+
+<!-- 1 -->
+<section class="s" id="s1">
+  <div class="brand">SJ DESIGN STUDIO</div>
+  <div class="tag">반셀프 · 직영 공사 집주인용 전자책</div>
+  <h1>업체는 자기 공정을<br>끝내고 떠납니다.<br><em>그 사이를 보는 사람은<br>집주인뿐입니다.</em></h1>
+  <p>철거부터 입주까지 공정 14개, 업체와 업체 사이에서 어긋나는 자리 7곳. 마감이 덮기 전에 볼 것, 업체에 물을 것, 남길 것을 공사 순서대로 정리했습니다.</p>
+  <div class="title"><b>반셀프 인테리어 현장 체크북</b><span>A4 PDF · {{TOTAL}}쪽</span></div>
+  <div class="mock"><img class="m1" src="assets/p-cl.png" alt=""><img class="m2" src="assets/p-cover.png" alt=""></div>
+  <div class="chips">
+    <div><b>14장</b><span>인쇄해 쓰는 한 쪽 체크리스트</span></div>
+    <div><b>{{ASKS}}개</b><span>견적·계약 때 업체에 묻는 질문</span></div>
+    <div><b>{{MSGS}}개</b><span>그대로 옮겨 보내는 요청 글</span></div>
+    <div><b>{{SYMS}}개</b><span>증상별 찾아보기 항목</span></div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="s paper" id="s2">
+  <div class="eyebrow">반셀프의 빈자리</div>
+  <h2>턴키에는 있고<br>반셀프에는 없는 한 사람</h2>
+  <p>턴키 공사에는 현장 관리자가 있습니다. 순서를 맞추고, 마감이 덮기 전에 속을 확인하는 사람입니다. 반셀프에서는 이 자리가 비어 있습니다. 타일 업체는 타일을, 전기 업체는 전기를 끝내고 떠납니다.</p>
+  <div class="cards">
+    <div class="card"><div class="k">기록으로 남은 일 1</div><div class="t">타일을 다 붙인 뒤에야, 거울 조명에 쓸 전선이 벽 속에 없다는 것을 알았습니다.</div><div class="r">붙인 타일을 철거하고 다시 붙였습니다.</div></div>
+    <div class="card"><div class="k">기록으로 남은 일 2</div><div class="t">욕실 선반 턱(젠다이)을 어디까지 쌓을지, 업체가 다르게 이해했습니다.</div><div class="r">배관이 벽 밖으로 드러났습니다.</div></div>
+    <div class="card"><div class="k">기록으로 남은 일 3</div><div class="t">주방 하부장 깊이가 공사 도중에 바뀌었습니다.</div><div class="r">받침 목재와 상판을 다시 작업했습니다.</div></div>
+  </div>
+  <p class="cap">세 건 모두 한 현장의 욕실·주방 부분공사 기록에서 가져왔습니다. 책에는 PART 4의 X2, X7, X4 장에 실려 있습니다.</p>
+  <p style="margin-top:26px"><b>한 업체의 솜씨보다, 업체와 업체 사이에서 생긴 일입니다.</b> 이 책은 그 사이를 집주인이 메울 수 있게 만들었습니다.</p>
+</section>
+
+<!-- 3 -->
+<section class="s soft" id="s3">
+  <div class="eyebrow">집주인이 할 일</div>
+  <h2>직접 시공하지 않습니다.<br>네 가지만 합니다.</h2>
+  <div class="four">
+    <div><b><i>01</i>결정</b><span>업체가 오기 전에 범위, 제품, 위치, 치수를 정합니다.</span></div>
+    <div><b><i>02</i>확인</b><span>마감이 덮기 전에 속을 봅니다. 통과 기준을 알고 갑니다.</span></div>
+    <div><b><i>03</i>기록</b><span>숨는 것은 덮기 전에 찍고, 바뀐 것은 글로 남깁니다.</span></div>
+    <div><b><i>04</i>전달</b><span>앞 업체가 남긴 상태와 치수를 다음 업체에 넘깁니다.</span></div>
+  </div>
+  <p>이 책은 공정마다 이 네 가지를 <b>언제, 어디서, 무엇으로, 어떤 기준으로</b> 하는지 적어 둔 책입니다. 필요한 도구는 줄자, 수평계, 손전등, 물, 휴대폰 카메라입니다.</p>
+</section>
+
+<!-- 4 -->
+<section class="s" id="s4">
+  <div class="eyebrow">장마다 같은 구성</div>
+  <h2>공정 하나에 일곱 칸,<br>그리고 체크리스트 한 쪽</h2>
+  <p>14개 공정이 모두 같은 틀입니다. 한 장만 읽어 보면 나머지는 필요한 칸만 찾아 읽을 수 있습니다.</p>
+  <ol class="seven">
+    <li><b>이 공정을 한눈에</b><span>무엇을 만들고, 끝나면 어떤 상태인가. 현장 용어 풀이.</span></li>
+    <li><b>업체를 부르기 전에</b><span>내가 정해 둘 것과, 비어 있으면 생기는 일.</span></li>
+    <li><b>견적·계약 때 물어볼 것</b><span>업체를 고르는 질문 5~7개와 들어야 할 답.</span></li>
+    <li><b>작업하는 날</b><span>언제, 어디를, 무엇으로, 어떻게. 통과 기준까지.</span></li>
+    <li><b>현장 관리자의 눈</b><span>겉보기엔 괜찮은데 뒤 공정에서 문제가 되는 것.</span></li>
+    <li><b>문제가 생겼을 때</b><span>증상에서 원인을 좁히는 순서, 업체에 요청할 것.</span></li>
+    <li><b>다음 업체에 넘기기</b><span>넘겨도 되는 상태, 남길 사진, 업체에 보내는 글.</span></li>
+    <li class="cl"><b>현장 체크리스트 한 쪽</b><span>그 쪽만 인쇄해 현장에서 씁니다.</span></li>
+  </ol>
+  <div class="spread"><img class="shot" src="assets/p-b1.png" alt=""><img class="shot" src="assets/p-b2.png" alt=""></div>
+  <p class="cap">실제 본문입니다({{B1_LABEL}}). 숫자 옆 작은 배지는 그 숫자가 어디서 왔는지를 뜻합니다.</p>
+</section>
+
+<!-- 5 -->
+<section class="s paper" id="s5">
+  <div class="eyebrow">견적·계약 때</div>
+  <h2>무엇을 물어야 할지 모를 때,<br>질문부터 드립니다</h2>
+  <p>견적 금액만 비교하면 공사 범위와 검사 방법이 빠집니다. 공정마다 업체에 물을 질문을 적고, <b>왜 묻는지와 어떤 답을 들으면 되는지</b>를 붙였습니다.</p>
+  <div class="crop"><img src="assets/e-ask.png" alt=""></div>
+  <p class="cap">{{ASK_LABEL}} 장의 질문입니다. 책 전체에 {{ASKS}}개가 있습니다.</p>
+</section>
+
+<!-- 6 -->
+<section class="s" id="s6">
+  <div class="eyebrow">덮이기 전에</div>
+  <h2>지나면 뜯어야 고칠 수 있는<br>여덟 번의 멈춤</h2>
+  <p>공사 전체에서 다음 업체를 부르기 전에 멈춰야 하는 자리는 여덟 번입니다. 자리마다 통과 기준과 남길 사진을 적었습니다.</p>
+  <img class="shot" src="assets/fig-map.png" alt="" style="padding:14px 12px">
+  <ol class="stops">
+    <li>철거 전<span>남길 것, 뜯을 것 표시</span></li>
+    <li>방수 전과 뒤<span>누수 확인, 담수 시험</span></li>
+    <li>천장·벽을 닫기 전<span>소방, 에어컨, 전선, 보강</span></li>
+    <li>타일을 붙이기 전<span>매립수전 깊이, 전선 위치</span></li>
+    <li>바닥을 깔기 전<span>평탄, 건조, 문 아래 높이</span></li>
+    <li>도배 전<span>조명 구멍 위치와 배선</span></li>
+    <li>가구를 놓기 전<span>가전 모델과 도면 대조</span></li>
+    <li>잔금·입주 전<span>보완 항목 재확인</span></li>
+  </ol>
+  <div class="crop"><img src="assets/e-stop.png" alt=""></div>
+  <p class="cap">본문에서는 빨간 상자로 표시됩니다({{STOP_LABEL}}).</p>
+</section>
+
+<!-- 7 -->
+<section class="s dark" id="s7">
+  <div class="eyebrow">PART 4 · 공정이 만나는 지점</div>
+  <h2>자주 틀어지는 곳은<br>업체와 업체 사이입니다</h2>
+  <p>두 업체가 만나는 자리 일곱 곳을 따로 묶었습니다. 왜 어긋나는지, <b>누가 언제 무엇을</b> 해야 하는지를 표 한 장으로 정리하고, 관련 업체에 한 번에 보내는 글을 붙였습니다.</p>
+  <ul class="cross">{{CROSS}}</ul>
+</section>
+
+<!-- 8 -->
+<section class="s" id="s8">
+  <div class="eyebrow">현장에서</div>
+  <h2>그 쪽만 인쇄해서<br>들고 갑니다</h2>
+  <p>장마다 한 쪽입니다. 확인 항목, 확인 방법, 통과 기준, 기록 칸이 있습니다. <b>빨간 번호</b>는 지나면 뜯어야 고칠 수 있는 항목입니다.</p>
+  <img class="shot" src="assets/p-cl.png" alt="">
+  <p class="cap">{{CL_LABEL}} 체크리스트 전체 쪽입니다. 14개 공정에 한 쪽씩 있습니다.</p>
+</section>
+
+<!-- 9 -->
+<section class="s soft" id="s9">
+  <div class="eyebrow">업체에 보내는 글</div>
+  <h2>말로 한 약속은 남지 않습니다.<br>글로 보냅니다.</h2>
+  <p>현장에서 나눈 말은 나중에 서로 다르게 기억합니다. 요청 글을 미리 써 두었습니다. 빈칸에 내 현장 값을 채워 문자나 메신저로 보내면 됩니다.</p>
+  <div class="phone">
+    <div class="who">{{MSG_TO}} · {{MSG_WHEN}}</div>
+    <div class="bubble">{{MSG_BODY}}</div>
+  </div>
+  <p class="cap">{{MSG_LABEL}} 장에 실린 글입니다. 책 전체에 {{MSGS}}개가 있고, PDF에서 글자를 복사할 수 있습니다.</p>
+</section>
+
+<!-- 10 -->
+<section class="s" id="s10">
+  <div class="eyebrow">문제가 생겼을 때</div>
+  <h2>증상으로 찾아<br>원인을 좁힙니다</h2>
+  <p>“문 아래가 걸린다”, “줄눈에 금이 간다”처럼 눈에 보이는 증상에서 시작합니다. 먼저 볼 곳과 업체에 요청할 것을 표로 적었고, 책 맨 뒤에 <b>증상별 찾아보기 {{SYMS}}항목</b>이 있습니다.</p>
+  <div class="crop fade" style="max-height:640px"><img src="assets/e-sym.png" alt=""></div>
+  <p class="cap">{{SYM_LABEL}} 장의 증상 표 일부입니다.</p>
+</section>
+
+<!-- 11 -->
+<section class="s paper" id="s11">
+  <div class="eyebrow">사기 전에 읽어 주세요</div>
+  <h2>이 책에 없는 것</h2>
+  <p>기대와 다른 책을 사시지 않도록, 실려 있지 않은 것을 먼저 적습니다.</p>
+  <ul class="no">
+    <li><b>시공 방법</b>타일 붙이는 법, 전선 잇는 법은 다루지 않습니다. 확인하는 법을 다룹니다.</li>
+    <li><b>공사비, 단가, 업체 추천</b>지역과 시기에 따라 달라 싣지 않았습니다.</li>
+    <li><b>디자인과 자재 고르기</b>스타일, 색 조합, 자재 브랜드 비교는 없습니다.</li>
+    <li><b>많은 현장 사진</b>그림 대부분은 원리를 보이는 도식입니다. 미리보기에서 확인해 주세요.</li>
+    <li><b>많은 실제 사례</b>기록으로 확인한 일만 ‘실제 사례’로 실었고 그 수가 많지 않습니다. 나머지는 ‘예시 상황’으로 따로 표시했습니다.</li>
+  </ul>
+  <div class="fit">
+    <div class="y"><h3>이런 분께 맞습니다</h3><ul>
+      <li>업체를 공정별로 직접 계약해 공사하려는 분</li>
+      <li>업체가 한 일을 무엇으로 확인해야 할지 막막한 분</li>
+      <li>턴키로 맡겼지만 현장에 갈 때 볼 것을 알고 싶은 분</li>
+      <li>공정표를 짜는데 무엇을 먼저 정할지 모르겠는 분</li>
+    </ul></div>
+    <div class="n"><h3>이런 분께는 맞지 않습니다</h3><ul>
+      <li>타일, 도배, 페인트를 손수 시공하려는 분</li>
+      <li>평당 공사비와 견적 시세가 궁금한 분</li>
+      <li>인테리어 스타일과 자재를 고르는 중인 분</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="s toc" id="s12">
+  <div class="eyebrow">목차</div>
+  <h2>공사가 흘러가는 순서대로</h2>
+  {{TOC}}
+</section>
+
+<!-- 13 -->
+<section class="s soft" id="s13">
+  <div class="eyebrow">구성</div>
+  <h2>필요한 만큼 고르세요</h2>
+  <div class="pk">{{PACKAGES}}</div>
+  <p class="cap">파일은 PDF이며 인쇄와 글자 복사가 됩니다. 내용 수정은 제한되어 있습니다.</p>
+</section>
+
+<!-- 14 -->
+<section class="s" id="s14">
+  <div class="eyebrow">자주 묻는 질문</div>
+  <h2>구매 전에 확인하세요</h2>
+  <div class="faq">
+    <div><h3>아파트가 아니어도 쓸 수 있나요?</h3><p>아파트 리모델링을 기준으로 썼습니다. 빌라와 주택에도 쓸 수 있지만 관리사무소, 승강기, 소방 설비처럼 건물에 따라 달라지는 대목은 현장에 맞게 읽으셔야 합니다.</p></div>
+    <div><h3>턴키로 맡겼는데 도움이 될까요?</h3><p>네. 현장에 들를 때 무엇을 보고 무엇을 물을지 알 수 있습니다. 다만 업체를 직접 부르는 분을 기준으로 썼습니다.</p></div>
+    <div><h3>인테리어를 전혀 몰라도 읽을 수 있나요?</h3><p>현장 용어는 처음 나올 때 쉬운 말로 풀었고, 장마다 ‘처음 듣는 말’ 상자와 책 끝의 용어 풀이가 있습니다.</p></div>
+    <div><h3>책에 나온 숫자를 그대로 믿어도 되나요?</h3><p>숫자마다 출처 배지가 붙어 있습니다. 제품 설명서와 계약한 업체의 시공 기준이 먼저이고, 자료마다 값이 다른 곳은 하나로 정하지 않고 “업체에 물어 적는다”로 두었습니다. 법령에서 온 내용은 원문과 대조하지 않았으므로 구청과 관리사무소에 확인하셔야 합니다.</p></div>
+    <div><h3>인쇄해도 되나요?</h3><p>구매하신 분의 공사를 위한 인쇄는 됩니다. 파일이나 인쇄물을 다른 분께 넘기거나 온라인에 올리는 것은 안 됩니다.</p></div>
+    <div><h3>종이책으로 받을 수 있나요?</h3><p>PDF 파일로만 드립니다.</p></div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="s dark" id="s15">
+  <div class="brand">SJ DESIGN STUDIO</div>
+  <h2>현장 관리자 교육용으로<br>정리한 기준을<br>집주인의 눈으로<br>다시 썼습니다</h2>
+  <p>SJ DESIGN STUDIO는 주거 공간 인테리어를 설계하고 시공하는 회사입니다. 현장을 맡는 사람이 덮이기 전에 무엇을 확인해야 하는지 정리해 둔 기준이 이 책의 바탕입니다.</p>
+  <p>반셀프로 공사하는 분께 같은 기준을 드리면, 업체와 같은 말로 이야기할 수 있다고 생각했습니다.</p>
+  <div class="note">
+    <p>· 이 책은 확인 기준을 담은 정보이며, 개별 현장에 대한 시공 지시나 감리가 아닙니다.</p>
+    <p>· 전기, 가스, 소방, 방수, 구조는 자격 있는 업체가 시공합니다.</p>
+    <p>· © 2026 SJ DESIGN STUDIO. 구매자 개인 열람용이며 무단 복제와 배포를 금합니다.</p>
+  </div>
+</section>
+</body></html>
