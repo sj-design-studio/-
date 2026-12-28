@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""DELUXE 구성의 추가 파일 만들기 (책 원고에서 뽑는다).
+"""전자책과 함께 드리는 현장 도구 만들기 (책 원고에서 뽑는다).
 
   python3 extras/build_extras.py
 → out/반셀프_업체에_보내는_글_모음_v1.txt

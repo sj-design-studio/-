@@ -30,16 +30,11 @@ EW = dict(ask=500, stop=500, sym=540)
 MSG_FROM = ("07", 0)   # (장, 그 장의 몇 번째 .msg)
 
 PACKAGES = [
-    dict(nm="STANDARD", title="전자책", hot=False, items=[
-        ("반셀프 인테리어 현장 체크북 PDF", "공정 14개, 공정이 만나는 지점 7곳, 부록, 증상별 찾아보기", False)]),
-    dict(nm="DELUXE", title="전자책 + 현장 도구 3종", hot=True, items=[
-        ("반셀프 인테리어 현장 체크북 PDF", "", False),
+    dict(nm="한 번 구매로 받는 파일 4개", title="전자책 + 현장 도구 3종", hot=True, items=[
+        ("반셀프 인테리어 현장 체크북 PDF", "공정 14개, 공정이 만나는 지점 7곳, 부록, 증상별 찾아보기", True),
         ("공정별 체크리스트 인쇄용 PDF", "14쪽. 워터마크 없이 체크리스트만 모았습니다", True),
         ("공정표·기록 엑셀", "공정표, 업체·계약, 변경 기록, 보완 요청, 사진 목록 시트", True),
         ("업체에 보내는 글 모음", "휴대폰에서 바로 복사해 쓰는 텍스트 파일", True)]),
-    dict(nm="PREMIUM", title="전자책 + 현장 도구 3종 + 공정표 서면 검토", hot=False, items=[
-        ("DELUXE 구성 전체", "", False),
-        ("내 공정표 서면 검토 1회", "작성한 공정표를 보내 주시면 순서와 기다리는 날, 빠진 확인 항목을 글로 짚어 드립니다", True)]),
 ]
 
 
@@ -176,11 +171,11 @@ def main():
     if left: print("WARN 지시서에 채우지 못한 자리:", left)
     (OUT / "크몽_등록_지시서.md").write_text(brief, encoding="utf-8")
     extras = [ROOT / "out" / f"반셀프_공정별_체크리스트_인쇄용_{B.VERSION}.pdf", ROOT / "out" / f"반셀프_공정표_기록_템플릿_{B.VERSION}.xlsx", ROOT / "out" / f"반셀프_업체에_보내는_글_모음_{B.VERSION}.txt"]
-    with zipfile.ZipFile(OUT / "DELUXE_추가파일.zip", "w", zipfile.ZIP_DEFLATED) as z:
+    with zipfile.ZipFile(OUT / "현장도구_3종.zip", "w", zipfile.ZIP_DEFLATED) as z:
         for f in extras:
             if f.exists(): z.write(f, f.name)
             else: print("WARN 추가 파일 없음:", f.name)
-    print("지시서와 DELUXE 묶음 완료")
+    print("지시서와 현장 도구 묶음 완료")
 
 
 if __name__ == "__main__":
