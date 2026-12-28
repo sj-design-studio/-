@@ -297,8 +297,8 @@ module SJDesign
         raise '이 스케치업은 재질 저장을 지원하지 않습니다(2021 이상 필요).' unless material.respond_to?(:save_as)
         raise "저장하지 못했습니다: #{rel}" unless material.save_as(path) && File.exist?(path)
         thumb = format('m/%04d.png', number)
-        shown = material.write_thumbnail(File.join(@cur[:dir], thumb), MAT_THUMB)
         t = material.texture
+        shown = material_shot(material, t, File.join(@cur[:dir], thumb))
         @cur[:mats] << { 'n' => number, 'name' => material.display_name.to_s, 'file' => rel,
                          'thumb' => (shown ? thumb : ''), 'tw' => mm(t.width).round(1), 'th' => mm(t.height).round(1),
                          'px' => [t.image_width, t.image_height], 'rgb' => material.color.to_a[0, 3],
@@ -306,6 +306,15 @@ module SJDesign
       rescue StandardError => e
         @cur[:failed] << "재질 #{number}: #{e.message}"
         @log.call("실패 재질 #{number} #{e.class}: #{e.message}")
+      end
+
+      # 재질 미리보기. 무늬 그림이 요청한 크기보다 작으면 실패하므로 그림 크기에 맞춘다. 그래도 안 되면 무늬 그림을 그대로 쓴다.
+      def material_shot(material, texture, png)
+        side = [[texture.image_width, texture.image_height].min, MAT_THUMB].min
+        return true if side >= 8 && material.write_thumbnail(png, side) && File.exist?(png)
+        texture.write(png) && File.exist?(png)
+      rescue StandardError
+        false
       end
 
       def do_close
