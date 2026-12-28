@@ -121,18 +121,20 @@ NDAY = 70
 def schedule(wb):
     ws = wb.active; ws.title = "공정표"
     title(ws, "반셀프 공정표", "노란 칸만 채웁니다. 착공일을 넣고 공정마다 시작일·끝나는 날·기다리는 날 수를 적으면 오른쪽 달력에 색이 칠해집니다. 첫 줄(철거)은 예시이니 덮어쓰세요.")
-    ws["A4"] = "착공일"; ws["A4"].font = Font(name=FONT, bold=True, size=10)
-    ws["B4"] = None; ws["B4"].number_format = "yyyy-mm-dd"; ws["B4"].fill = PatternFill("solid", fgColor=YEL); ws["B4"].border = BORDER
-    ws["B4"].font = Font(name=FONT, bold=True, size=11, color="0000FF")
     from datetime import date
-    ws["B4"] = date(2027, 3, 2)  # 예시 값
-    ws["C4"] = "← 예시 날짜입니다. 내 착공일로 바꾸세요."; ws["C4"].font = Font(name=FONT, size=9, color="4A4F59")
-    ws["A5"] = "달력 색"; ws["A5"].font = Font(name=FONT, bold=True, size=10)
-    ws["B5"] = "작업"; ws["B5"].fill = PatternFill("solid", fgColor=INK); ws["B5"].font = Font(name=FONT, color="FFFFFF", size=9, bold=True); ws["B5"].alignment = Alignment(horizontal="center")
-    ws["C5"] = "기다리는 날(굳고 마르는 시간)"; ws["C5"].fill = PatternFill("solid", fgColor="F2B544"); ws["C5"].font = Font(name=FONT, size=9, bold=True)
+    lab = Font(name=FONT, bold=True, size=10)
+    ws["B4"] = "착공일"; ws["B4"].font = lab
+    ws["D4"] = date(2027, 3, 2)  # 예시 값
+    ws["D4"].number_format = "yyyy-mm-dd"; ws["D4"].fill = PatternFill("solid", fgColor=YEL); ws["D4"].border = BORDER
+    ws["D4"].font = Font(name=FONT, bold=True, size=11, color="0000FF"); ws["D4"].alignment = Alignment(horizontal="center")
+    ws["E4"] = "← 예시 날짜입니다. 내 착공일로 바꾸세요."; ws["E4"].font = Font(name=FONT, size=9, color="4A4F59")
+    ws["B5"] = "달력의 색"; ws["B5"].font = lab
+    ws["D5"] = "작업"; ws["D5"].fill = PatternFill("solid", fgColor=INK); ws["D5"].font = Font(name=FONT, color="FFFFFF", size=9, bold=True); ws["D5"].alignment = Alignment(horizontal="center")
+    ws["E5"] = "기다리는 날"; ws["E5"].fill = PatternFill("solid", fgColor="F2B544"); ws["E5"].font = Font(name=FONT, size=9, bold=True); ws["E5"].alignment = Alignment(horizontal="center")
+    ws["F5"] = "굳고 마르는 시간. ‘기다리는 날 수’에 적은 만큼 칠해집니다."; ws["F5"].font = Font(name=FONT, size=9, color="4A4F59")
     HR = 7
     cols = ["순서", "공정", "책에서\n볼 곳", "업체", "연락처", "시작일", "끝나는 날", "기다리는\n날 수(일)", "기다리는 날 참고\n(책 부록 1. 내 값은 업체에 물어 적기)", "덮이기 전 멈춤\n(통과하고 사진을 남긴 뒤 다음 업체)", "상태", "메모"]
-    head(ws, HR, cols, [5, 23, 9, 14, 15, 12, 12, 9, 38, 36, 9, 22])
+    head(ws, HR, cols, [5, 23, 9, 14, 15, 12, 12, 9, 38, 43, 9, 22])
     r0 = HR + 1
     for i, (nm, ch, wait, stop) in enumerate(STAGES):
         r = r0 + i
@@ -143,13 +145,13 @@ def schedule(wb):
     body(ws, r0, r1, len(cols), inputs=(4, 5, 6, 7, 8, 11, 12))
     for r in range(r0, r1 + 1):
         ws.row_dimensions[r].height = 34
-        for c in (6, 7): ws.cell(row=r, column=c).number_format = "m/d(aaa)"
+        for c in (6, 7): ws.cell(row=r, column=c).number_format = "yyyy-mm-dd"
         for c in (1, 3, 6, 7, 8, 11): ws.cell(row=r, column=c).alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
         ws.cell(row=r, column=2).font = Font(name=FONT, size=10, bold=True)
         if ws.cell(row=r, column=10).value: ws.cell(row=r, column=10).font = Font(name=FONT, size=10, color=RED, bold=True)
     # 예시 줄: 철거 (r0+1)
     ex = r0 + 1
-    ws.cell(row=ex, column=4, value="(예시) ○○철거"); ws.cell(row=ex, column=6, value="=$B$4"); ws.cell(row=ex, column=7, value=f"=F{ex}+1")
+    ws.cell(row=ex, column=4, value="(예시) ○○철거"); ws.cell(row=ex, column=6, value="=$D$4"); ws.cell(row=ex, column=7, value=f"=F{ex}+1")
     ws.cell(row=ex, column=8, value=0); ws.cell(row=ex, column=11, value="예정"); ws.cell(row=ex, column=12, value="예시 줄입니다. 덮어쓰세요.")
     dv = DataValidation(type="list", formula1='"예정,진행 중,끝남,보완 중"', allow_blank=True); ws.add_data_validation(dv); dv.add(f"K{r0}:K{r1}")
     # 달력
@@ -157,8 +159,8 @@ def schedule(wb):
     for d in range(NDAY):
         c = c0 + d; col = L(c)
         ws.column_dimensions[col].width = 3.2
-        m = ws.cell(row=HR - 1, column=c, value=f"=IF(OR({d}=0,DAY($B$4+{d})=1),MONTH($B$4+{d})&\"월\",\"\")"); m.font = Font(name=FONT, size=8, bold=True)
-        h = ws.cell(row=HR, column=c, value=f"=$B$4+{d}"); h.number_format = "d"; h.font = Font(name=FONT, size=8, bold=True, color="FFFFFF")
+        m = ws.cell(row=HR - 1, column=c, value=f"=IF(OR({d}=0,DAY($D$4+{d})=1),MONTH($D$4+{d})&\"월\",\"\")"); m.font = Font(name=FONT, size=8, bold=True)
+        h = ws.cell(row=HR, column=c, value=f"=$D$4+{d}"); h.number_format = "d"; h.font = Font(name=FONT, size=8, bold=True, color="FFFFFF")
         h.fill = PatternFill("solid", fgColor=INK); h.alignment = Alignment(horizontal="center", vertical="center"); h.border = BORDER
         for r in range(r0, r1 + 1): ws.cell(row=r, column=c).border = BORDER
     rng = f"{L(c0)}{r0}:{L(c0 + NDAY - 1)}{r1}"; a = L(c0)

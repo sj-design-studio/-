@@ -26,6 +26,7 @@ BOOK_PDF = ROOT / "out" / f"반셀프_인테리어_현장체크북_{B.VERSION}.p
 PICK = dict(b1=("07", 0), b2=("07", 3), cl="07c")
 PREVIEW = [("toc", 0, "목차"), ("03", 0, "본문_03설비"), ("07", 3, "본문_07방수타일"), ("07c", 0, "체크리스트_07"), ("X2", 0, "본문_X2욕실거울조명선")]
 ELEM = dict(ask=("03", "ol.ask"), stop=("07", ".stop-box"), sym=("11", "table.symptom"))
+EW = dict(ask=500, stop=500, sym=540)
 MSG_FROM = ("07", 0)   # (장, 그 장의 몇 번째 .msg)
 
 PACKAGES = [
@@ -82,11 +83,17 @@ def main():
     page_png(doc, pg[PICK["b1"][0]] + PICK["b1"][1], AS / "p-b1.png")
     page_png(doc, pg[PICK["b2"][0]] + PICK["b2"][1], AS / "p-b2.png")
     page_png(doc, pg[PICK["cl"]], AS / "p-cl.png")
+    # 체크리스트 쪽은 아래 빈 곳을 잘라 쓴다(바닥글 위에서 내용이 끝나는 줄을 찾는다)
+    from PIL import ImageChops
+    im = Image.open(AS / "p-cl.png").convert("RGB"); W, H = im.size
+    body = im.crop((0, 0, W, int(H * 0.93)))
+    box = ImageChops.difference(body, Image.new("RGB", body.size, "white")).point(lambda v: 255 if v > 40 else 0).getbbox()
+    im.crop((0, 0, W, min(H, box[3] + int(W * 0.06)))).save(AS / "p-clc.png")
     Image.open(ROOT / "src/figs/fig-나-1.png").save(AS / "fig-map.png")
-    # 본문 부품을 화면 폭 665px(=A4 본문 폭)로 찍는다
+    # 본문 부품은 책보다 좁은 폭으로 찍어, 휴대폰 화면에서도 글자가 읽히게 한다
     jobs = []
     for name, (cid, sel) in ELEM.items():
-        jobs.append(dict(html=str(ROOT / ".build/html" / f"{cid}.html"), png=str(AS / f"e-{name}.png"), width=665, scale=2, selector=sel))
+        jobs.append(dict(html=str(ROOT / ".build/html" / f"{cid}.html"), png=str(AS / f"e-{name}.png"), width=EW.get(name, 520), scale=2, selector=sel))
     jf = TMP / "jobs-elem.json"; jf.write_text(json.dumps(jobs)); subprocess.run(["node", str(ROOT / "render.js"), str(jf)], check=True)
 
     cross = "".join(f"<li><i>{c}</i><b>{B.CH[c]}</b><span>{meta.get(c, {}).get('oneline', '')}</span></li>" for c in B.PARTS[3]["ch"])
@@ -145,6 +152,35 @@ def main():
     for k, (cid, off, name) in enumerate(PREVIEW, 1):
         page_png(doc, pg[cid] + off, OUT / "미리보기" / f"미리보기_{k}_{name}.png", width=1240)
     print(f"미리보기 {len(PREVIEW)}장 · 질문 {asks} · 요청 글 {msgs} · 증상 {syms} · 전체 {total}쪽")
+
+    # 등록 지시서
+    import datetime, zipfile
+    nref = nreal = 0
+    for cid in B.CH:
+        t = (ROOT / "src" / B.fname(cid)).read_text(encoding="utf-8")
+        nref += t.count('class="b ref"'); nreal += t.count('class="case real"')
+    lines = ["이 책을 쓰는 법 · p.%d" % pg["HOW"], "공사 전체 지도: 순서, 여덟 번의 멈춤, 다섯 가지 원칙 · p.%d" % pg["00"]]
+    for p in B.PARTS:
+        lines += ["", f"{p['no']}. {p['title']}"]
+        for c in p["ch"]:
+            cl = f" (체크리스트 p.{pg[c + 'c']})" if c + "c" in pg else ""
+            lines.append(f"  {c} {B.CH[c]} · p.{pg[c]}{cl}")
+    lines += ["", "부록", f"  부록 1. 기다리는 시간 · p.{pg['A1']}", f"  부록 2. 용어 · p.{pg['A2']}", f"  증상별 찾아보기 · p.{pg['IDX']}"]
+    counts = P["counts"]
+    brief = (D / "brief.md").read_text(encoding="utf-8")
+    fill = {"TODAY": datetime.date.today().isoformat(), "VERSION": B.VERSION, "TOTAL": str(total), "MSGS": str(msgs), "ASKS": str(asks), "SYMS": str(syms),
+            "SIZE_BOOK": f"{BOOK_PDF.stat().st_size / 1e6:.1f}", "NDETAIL": f"{len(groups):02d}", "NREF": str(nref), "NREAL": str(nreal),
+            "BODY": str(total - counts["cover"] - counts["toc"]), "TOC_TEXT": "\n".join(lines)}
+    for k, v in fill.items(): brief = brief.replace("{{" + k + "}}", v)
+    left = re.findall(r"\{\{\w+\}\}", brief)
+    if left: print("WARN 지시서에 채우지 못한 자리:", left)
+    (OUT / "크몽_등록_지시서.md").write_text(brief, encoding="utf-8")
+    extras = [ROOT / "out" / f"반셀프_공정별_체크리스트_인쇄용_{B.VERSION}.pdf", ROOT / "out" / f"반셀프_공정표_기록_템플릿_{B.VERSION}.xlsx", ROOT / "out" / f"반셀프_업체에_보내는_글_모음_{B.VERSION}.txt"]
+    with zipfile.ZipFile(OUT / "DELUXE_추가파일.zip", "w", zipfile.ZIP_DEFLATED) as z:
+        for f in extras:
+            if f.exists(): z.write(f, f.name)
+            else: print("WARN 추가 파일 없음:", f.name)
+    print("지시서와 DELUXE 묶음 완료")
 
 
 if __name__ == "__main__":

@@ -195,3 +195,11 @@ table.cl tr.must td:first-child{color:#fff;background:var(--red)}
 .cb{display:inline-block;width:7pt;height:7pt;border:.8pt solid var(--ink);border-radius:1pt;vertical-align:-0.6pt;margin-right:1.5pt}
 
 .front table.t .xref{white-space:normal}
+
+/* 체크리스트 쪽의 남는 아래쪽을 메모 줄칸으로 채운다. 표가 길면 줄칸이 0까지 줄어든다. */
+.checklist{display:flex;flex-direction:column;height:251mm}
+.checklist>*{flex:0 0 auto}
+.cl-memo{flex:1 1 0;min-height:0;overflow:hidden;margin-top:7pt;border:.6pt solid var(--line);padding:3pt 6pt 0}
+.cl-memo i{display:block;height:8.5mm;border-bottom:.5pt solid var(--line);margin:0 -6pt}
+.cl-memo i:first-of-type{height:4mm}
+.cl-memo b{display:block;font-size:7.8pt;color:var(--mute);font-weight:600}

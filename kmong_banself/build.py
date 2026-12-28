@@ -79,6 +79,10 @@ def process(unit, pages, warn):
             warn.append(f"{unit['id']}: 체크리스트 없음"); return wrap("")
         for x in node.select("u"):
             if not x.get_text(strip=True): x.string = "\u2003\u2003"
+        memo = s.new_tag("div"); memo["class"] = "cl-memo"
+        cap = s.new_tag("b"); cap.string = "보완할 것 · 메모"; memo.append(cap)
+        for _ in range(16): memo.append(s.new_tag("i"))
+        node.append(memo)
         return wrap(str(node).replace("□", "<span class=\"cb\"></span>"))
     for x in s.select("section.checklist"): x.decompose()
     figs = json.loads((SRC / "figs/manifest.json").read_text(encoding="utf-8"))
@@ -147,7 +151,8 @@ def initial(t):
 
 
 def index_html(entries):
-    entries = sorted(entries, key=lambda e: e[0])
+    strip = lambda t: t.lstrip("“\"'(‘ ")
+    entries = sorted(entries, key=lambda e: (initial(e[0]) != "A-Z·숫자", strip(e[0])))
     h = ["<section class='front index'><h1>증상별 찾아보기</h1><p class='lead'>현장에서 보이는 증상으로 찾습니다. 괄호는 그 내용이 실린 장입니다.</p><div class='cols'>"]
     cur = None
     for text, cid, pg in entries:
