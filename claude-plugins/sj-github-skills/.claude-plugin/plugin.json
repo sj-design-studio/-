@@ -1,0 +1,19 @@
+{
+  "name": "sj-github-skills",
+  "version": "1.0.0",
+  "description": "GitHub 공개 저장소에서 골라 묶은 스킬 14종. 업무 문서(SOP, 업체 비교, 현황 보고, 고객 응대문, 기능 기획서, 문서 공동작성, 테마)와 웹앱 개발(Supabase, Postgres, React/Next.js, UI 점검, 브라우저 테스트, 디버깅, 완료 전 검증)을 다룬다.",
+  "license": "Apache-2.0 AND MIT",
+  "keywords": [
+    "sop",
+    "vendor",
+    "status-report",
+    "customer-response",
+    "spec",
+    "supabase",
+    "postgres",
+    "react",
+    "nextjs",
+    "debugging",
+    "testing"
+  ]
+}
